@@ -1,0 +1,285 @@
+/* 
+- 레이아웃, 섹션, 공통 스타일
+- 디자인 토큰은 variables.css에서 로드
+*/
+@import url("variables.css");
+
+/* reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  /* background-color: var(--background); */
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  color: var(--foreground);
+  letter-spacing: -0.02em;
+}
+ul,
+li {
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img {
+  border: 0;
+  vertical-align: middle;
+}
+section {
+  width: 100%;
+  margin: 0 auto;
+  /* padding: 40px; */
+  overflow: hidden;
+}
+
+/* layout */
+.container {
+  width: 1920px;
+  margin: 0 auto;
+  position: relative;
+
+  /* padding: 0 40px; */
+}
+
+/* 첫번째 */
+
+.main-background {
+  width: 100%;
+  position: relative;
+}
+.container .sun {
+  position: absolute;
+  left: 1600px;
+  top: 200px;
+  z-index: 1;
+  animation: sunMove 3s ease-in-out infinite;
+}
+
+@keyframes sunMove {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(20deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+.coffee {
+  position: absolute;
+  z-index: 1;
+  bottom: -10px;
+  right: 750px;
+}
+.coffee1 {
+  bottom: -350px;
+  left: 700px;
+  z-index: 2;
+  animation: coffee1Move 3s ease-in-out infinite;
+}
+@keyframes coffee1Move {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+.coffee2 {
+  bottom: -90px;
+  left: 900px;
+}
+.coffee3 {
+  left: 420px;
+  bottom: -230px;
+}
+
+.train {
+  position: absolute;
+
+  z-index: 1;
+  bottom: 0;
+  left: -900px;
+  animation: moveRight 15s linear infinite;
+}
+.train img {
+  width: 500px;
+  height: auto;
+}
+
+@keyframes moveRight {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(4000px);
+  }
+}
+
+/* introduce */
+.introuduce {
+  width: 100%;
+  height: 1080px;
+  position: relative;
+  background-color: #4085ff;
+}
+.check {
+  width: 100%;
+  height: auto;
+  position: absolute;
+  top: 0;
+}
+.check img {
+  width: 100%;
+}
+.label-container {
+  padding: 100px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  align-items: center;
+}
+.worklabel:hover {
+}
+
+/* 사람이미지 */
+.working {
+  top: 0;
+}
+.working img {
+  width: 50px;
+  height: auto;
+}
+
+/*intro-설명- section */
+.introduce-discription {
+  width: 100%;
+  position: relative;
+}
+.introduce-discription img {
+  width: 100%;
+  height: auto;
+}
+
+/* 모달연습 */
+.gallery {
+  padding: 40px;
+}
+
+.thumb {
+  width: 300px;
+  display: block;
+  cursor: pointer;
+  border-radius: 12px;
+}
+
+/* 모달 기본 숨김 */
+.modal {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  display: none;
+  z-index: 9999;
+}
+
+/* 열렸을 때 */
+.modal.show {
+  display: block;
+}
+
+/* 닫기 버튼 */
+.close-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 999px;
+  background: white;
+  cursor: pointer;
+  font-size: 20px;
+  z-index: 10000;
+}
+
+/* 모달 내부 스크롤 영역 */
+.modal-content {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  padding: 80px 20px 40px;
+}
+
+/* 큰 이미지 */
+.modal-image {
+  width: 100%;
+  max-width: 900px;
+  display: block;
+  margin: 0 auto;
+  border-radius: 16px;
+}
+
+/* 텍스트 */
+.modal-text {
+  max-width: 900px;
+  margin: 24px auto 0;
+  color: white;
+  line-height: 1.7;
+}
+
+.modal-text h2 {
+  margin-bottom: 16px;
+  font-size: 32px;
+}
+
+.modal-text p {
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+
+.fade-section {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.fade-section p {
+  font-size: 55px;
+  text-align: center;
+  justify-content: center;
+  color: bisque;
+}
+
+.fade-text {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: all 0.6s ease;
+  justify-content: center;
+}
+
+/* 보일 때 */
+.fade-text.active {
+  opacity: 1;
+  justify-content: center;
+
+  transform: translateX(0);
+}
